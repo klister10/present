@@ -17,6 +17,7 @@ Steps to get Present onto TestFlight and the App Store. Claude can run the EAS c
 
 - [ ] **Run production build [YOU]**
   ```bash
+  cd ~/Documents/Work/personal_projects/project_repos.nosync/present-mode
   eas build --platform ios --profile production
   ```
   Say yes to creating certs, provisioning profile, and registering `com.kathleenlister.present`.
@@ -26,6 +27,7 @@ Steps to get Present onto TestFlight and the App Store. Claude can run the EAS c
 
 - [ ] **Submit to TestFlight [YOU]**
   ```bash
+  cd ~/Documents/Work/personal_projects/project_repos.nosync/present-mode
   eas submit --platform ios --latest
   ```
   Say yes to creating an ASC API key. Processing takes 10–30 min.
@@ -34,6 +36,7 @@ Steps to get Present onto TestFlight and the App Store. Claude can run the EAS c
 
 - [ ] **Push metadata**
   ```bash
+  cd ~/Documents/Work/personal_projects/project_repos.nosync/present-mode
   eas metadata:push --non-interactive
   ```
 
