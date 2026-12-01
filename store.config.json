@@ -1,0 +1,26 @@
+{
+  "apple": {
+    "info": {
+      "en-US": {
+        "title": "Present: Be With Your Baby",
+        "subtitle": "Gentle nudges while you're on your phone",
+        "description": "Present sends gentle prompts to your phone while you're using it, reminding you to look up and interact with your baby.\n\nTap \"I'm with my baby\" to start a 30-minute session. Every 2 minutes you'll receive a notification with a simple, specific suggestion — look your baby in the eyes, copy the sound they just made, hold their hand and count their fingers. Small moments that add up.\n\nPresent works while you're scrolling. That's the point.\n\n• 30-minute sessions with prompts every 2 minutes\n• 28 specific, research-informed interaction suggestions\n• End a session any time from the notification itself\n• No account, no data collected, fully on-device",
+        "keywords": [
+          "baby",
+          "parent",
+          "infant",
+          "bonding",
+          "mindful parenting",
+          "screen time",
+          "newborn",
+          "attachment",
+          "presence"
+        ],
+        "releaseNotes": "First release.",
+        "supportUrl": "https://klister10.github.io/present/support.html",
+        "marketingUrl": "https://klister10.github.io/present/",
+        "privacyPolicyUrl": "https://klister10.github.io/present/privacy.html"
+      }
+    }
+  }
+}
