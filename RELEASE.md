@@ -1,142 +1,73 @@
 # Present — Release Checklist
 
-Steps to get Present onto TestFlight and the App Store. Claude can run the EAS commands; steps marked **YOU** need your Apple ID / 2FA.
+Steps to get Present onto TestFlight and the App Store. Claude can run the EAS commands; steps marked **[YOU]** need your Apple ID / 2FA.
 
 ---
 
-## Step 1 — Enable GitHub Pages for the support & privacy URLs
+## Before building
 
-1. Go to https://github.com/klister10/present/settings/pages
-2. Source: **Deploy from a branch** → branch: `main`, folder: `/docs` → Save.
-3. After ~1 min, confirm these URLs are live:
-   - https://klister10.github.io/present/
-   - https://klister10.github.io/present/privacy.html
-   - https://klister10.github.io/present/support.html
-
-The privacy and support URLs must be publicly reachable before App Review will approve the app.
+- [ ] **Enable GitHub Pages [YOU]** — github.com/klister10/present → Settings → Pages → branch: `main`, folder: `/docs` → Save. Confirm these URLs are live before submitting:
+  - https://klister10.github.io/present/
+  - https://klister10.github.io/present/privacy.html
+  - https://klister10.github.io/present/support.html
 
 ---
 
-## Step 2 — Run the production build **[YOU]**
+## Build & submit
 
-From the `present-mode/` folder:
+- [ ] **Run production build [YOU]**
+  ```bash
+  eas build --platform ios --profile production
+  ```
+  Say yes to creating certs, provisioning profile, and registering `com.kathleenlister.present`.
 
-```bash
-eas build --platform ios --profile production
-```
+- [ ] **Create App Store Connect record [YOU]** — appstoreconnect.apple.com → + → New App → iOS, name "Present: Be With Your Baby", bundle ID `com.kathleenlister.present`, SKU `present-1`, Full Access.
+  *(Do this after the build finishes registering the bundle ID.)*
 
-- EAS will ask for your Apple ID and password → enter them.
-- It will ask to create certificates and a provisioning profile → say **yes**.
-- It will ask to register the bundle ID `com.kathleenlister.present` → say **yes**.
-- Build takes ~5 minutes in the cloud. You'll get an email when it's done.
+- [ ] **Submit to TestFlight [YOU]**
+  ```bash
+  eas submit --platform ios --latest
+  ```
+  Say yes to creating an ASC API key. Processing takes 10–30 min.
 
----
+- [ ] **Test on device via TestFlight [YOU]** — start a session, background the app, wait 2 min for first prompt. Test haptic buzz, End session from notification action, button tap to end.
 
-## Step 3 — Create the App Store Connect record **[YOU]**
-
-1. Go to https://appstoreconnect.apple.com/apps and click **+** → New App.
-2. Fill in:
-   - **Platform:** iOS
-   - **Name:** Present: Be With Your Baby  *(if taken, try "Present: Baby Presence")*
-   - **Primary language:** English (U.S.)
-   - **Bundle ID:** `com.kathleenlister.present` (select from the dropdown — it appears after the build registers it)
-   - **SKU:** `present-1`
-   - **User access:** Full Access
-3. Click **Create**.
+- [ ] **Push metadata**
+  ```bash
+  eas metadata:push --non-interactive
+  ```
 
 ---
 
-## Step 4 — Submit to TestFlight **[YOU]**
+## App Store Connect listing
 
-Once the build from Step 2 finishes:
+Go to appstoreconnect.apple.com and open the Present version page. The "Add for Review" button will list whatever is still missing.
 
-```bash
-eas submit --platform ios --latest
-```
+- [ ] **Attach the build [YOU]** — Version page → Build → **+** → select newest processed build → Save.
 
-- If EAS asks to create an App Store Connect API key → say **yes**.
-- Processing takes 10–30 minutes. You'll get an email when it's in TestFlight.
+- [ ] **App Review Information [YOU]** — name, email, phone. Paste `store/REVIEW_NOTES.md` into Notes. Sign-in required: No. Release: Manually release this version.
 
----
+- [ ] **Age Rating [YOU]** — App Information → Age Rating → Edit → everything None/No → Done → Save.
 
-## Step 5 — Install via TestFlight and test **[YOU]**
+- [ ] **App Privacy — two saves [YOU]** — App Privacy (sidebar) → Get Started → "No, we do not collect data from this app" → **Save**. Then click **Publish** and confirm the second dialog. *Saving alone is not enough.*
 
-Open TestFlight on your iPhone, find Present, install it, and test:
-- Start a session, background the app, wait 2 minutes for the first prompt.
-- Verify the haptic buzz on notification arrival.
-- Test "End session" from the notification action.
-- Test tapping the button again to end the session.
+- [ ] **Content Rights [YOU]** — App Information → Content Rights → "No, it does not contain, show, or access third-party content" → Save.
+
+- [ ] **Pricing — set Free explicitly [YOU]** — Pricing and Availability → Price → **$0.00 (Free)** → confirm → Save. Leaving it blank does NOT default to Free.
+
+- [ ] **Availability / countries [YOU]** — Pricing and Availability → Availability → choose countries → Save. If skipped, "Release This Version" does nothing after approval.
 
 ---
 
-## Step 6 — Push metadata
+## Submit for review
 
-After TestFlight looks good:
+- [ ] **Add for Review → Submit [YOU]** — Version page → Add for Review → Submit for Review. Review takes ~1–2 days.
 
-```bash
-cd present-mode
-eas metadata:push --non-interactive
-```
-
-This uploads the description, keywords, and URLs from `store.config.json`.
+- [ ] **Release after approval [YOU]** — App Store Connect → app → version → Release This Version.
 
 ---
 
-## Step 7 — Complete the App Store Connect listing **[YOU]**
-
-Go to https://appstoreconnect.apple.com and open the Present version page.
-
-Work through each item — the "Add for Review" button will list whatever is missing:
-
-**1. Attach the build**
-Version page → Build → **+** → select the latest processed build → Save.
-
-**2. App Review Information**
-- Review contact name, email, phone
-- Paste the contents of `store/REVIEW_NOTES.md` into the Notes field
-- Sign-in required: **No**
-- Version release: **Manually release this version**
-
-**3. Age Rating**
-App Information → Age Rating → Edit:
-- Everything: **None / No**
-- Click Done → Save.
-
-**4. App Privacy** *(two saves required)*
-App Privacy (left sidebar) → Get Started → "No, we do not collect data from this app" → **Save**.
-Then click **Publish** on the page and confirm in the second dialog.
-*(Saving alone is not enough — you must also click Publish.)*
-
-**5. Content Rights**
-App Information → Content Rights → "No, it does not contain, show, or access third-party content" → Save.
-
-**6. Pricing**
-Pricing and Availability → Price → select **$0.00 (Free)** → confirm → Save.
-
-**7. App Availability (do before submitting)**
-Pricing and Availability → Availability → select all countries (or at least the ones you want) → Save.
-*(If you skip this, the app will be approved but "Release This Version" will do nothing.)*
-
----
-
-## Step 8 — Add for Review → Submit **[YOU]**
-
-Once every item above shows a saved/confirmed state:
-- Version page → **Add for Review** → **Submit for Review**
-- Select **Manually release this version**
-
-Review takes ~1–2 days. You'll get an email when it's approved.
-
----
-
-## After approval
-
-Approve the release manually:
-App Store Connect → App → Version → **Release This Version**
-
----
-
-## Notes
+## Reference
 
 - Bundle ID: `com.kathleenlister.present`
 - EAS project ID: `8ce1fe3d-4ea5-402f-9d93-d02a2b0db1f8`
